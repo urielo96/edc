@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+   nav {
+    background-color: #333;
+    padding: 10px;
+  }
+
+  /* Estilo de los enlaces */
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+    font-weight: bold;
+  }
+
+  /* Efecto al pasar el mouse */
+  nav a:hover {
+    color: #ffcc00;
+  }
+form {
+
+  
+    
+  width: 300px;         /* ancho fijo */
+  margin: 20px auto;    /* centrado */
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;   /* esquinas redondeadas */
+  background: #f9f9f9;
+}
+
+label {
+  display: block;       /* que cada label vaya en su propia línea */
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;          /* que ocupen todo el ancho */
+  padding: 8px;
+  margin-top: 5px;
+  box-sizing: border-box;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px;
+  width: 100%;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #45a049;
+}
+
+    </style>
+</head>
+<body>
+<!-- Barra de navegación -->
+<nav>
+  <a href="#">Inicio</a>
+  <a href="#">Acerca de</a>
+  <a href="#">Servicios</a>
+  <a href="#">Contacto</a>
+</nav>
+
+
+<form action="/registro" method="post">
+  <h2>Registro</h2>
+
+  
+
+  <!--Tipos de input -->
+
+  <!-- Aqui hay un minlength que es para poner la cantidad minima de caracteres -->
+  <label for="texto">Texto:</label>
+  <input type="text" id="texto" name="texto" required minlength="5">
+  <!-- Autocomplete y autocapitalize son para autocompletar y poner en mayusculas la primera letra de cada palabra -->
+  <label for="nombre">Nombre:</label>
+  <input type="text" id="nombre" name="nombre" autocomplete="on" autocapitalize="words">
+
+  <label for="numero">Número:</label>
+  <input type="number" id="numero" name="numero" required maxlength="6">
+
+  <label for="fecha">Fecha:</label>
+  <input type="date" id="fecha" name="fecha" required>
+
+  <label for="hora">Hora:</label>
+  <input type="time" id="hora" name="hora" required>
+
+  <label for="imagen">Imagen:</label>
+  <input type="file" id="imagen" name="imagen" accept="image/*">
+
+  <label for="video">Video:</label>
+  <input type="file" id="video" name="video" accept="video/*">
+
+  <!-- Aqui hay un autofocus (sirve para hacer focus cuando se carga la pagina)-->
+  <label for="color">Color:</label>
+  <input type="color" id="color" name="color" required autofocus>
+
+  <!-- Esto es un text area -->
+  <label for="comentarios">Comentarios:</label>
+  <textarea id="comentarios" name="comentarios" >
+  </textarea>
+
+
+  <!--Agrege un pequenio x para poder quita la busqueda-->
+  <label for="buscar">Para barra de busqueda</label>
+  <input type="search" name="search" placeholder="Ejemplo">
+
+  <label for="">Opciones para escoger</label>
+  <select name="" id="">
+    <option value="1">Opcion 1</option>
+    <option value="2">Opcion 2</option>
+    <option value="3">Opcion 3</option>
+  </select>
+
+  <fieldset>
+    <legend>
+        Seccion del Formulario
+    </legend>
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" name="nombre" autocomplete="on">
+
+    <!--Radio ( solo se puede seleccionar solo 1 )-->
+    <p>Genero :</p>
+    <label for="masculino">Masculino</label>
+
+    <input type="radio" id="masculino" name="genero" value="M">
+    <label for="femenino">Femenino</label>
+
+    <input type="radio" id="femenino" name="genero" value="F">
+    
+    <label for="otro">Otro</label>
+
+    <input type="radio" id="otro" name="genero" value="O">
+
+    <p>Intereses:</p>
+  <input type="checkbox" id="musica" name="intereses" value="musica">
+  <label for="musica">Música</label>
+
+  <input type="checkbox" id="deporte" name="intereses" value="deporte">
+  <label for="deporte">Deporte</label>
+
+  <input type="checkbox" id="programacion" name="intereses" value="programacion">
+  <label for="programacion">Programación</label>
+
+  </fieldset>
+
+  <label for="fruta">Elige una fruta:</label>
+<input type="text" id="fruta" name="fruta" list="frutas">
+
+<datalist id="frutas">
+  <option value="Manzana">
+  <option value="Plátano">
+  <option value="Naranja">
+  <option value="Fresa">
+</datalist>
+
+ <input type="hidden" name="usuario_id" value="12345">
+
+  <button type="submit">Enviar</button>
+  <button type="reset">Resetear</button>
+  <button disabled="disabled">Deshabilitado</button>
+</form>
+
+    
+</body>
+</html>
